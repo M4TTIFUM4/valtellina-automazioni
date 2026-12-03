@@ -4,7 +4,7 @@
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>Automazione e assistente AI per hotel in Valtellina | Valtellina Automazioni</title>
-  <meta name="description" content="Assistente AI e automazioni per hotel, B&B e rifugi di Livigno, Bormio e della Valtellina: risposte alle richieste di disponibilità anche di notte, in italiano, inglese e tedesco, info pre-arrivo e recensioni. Analisi gratuita.">
+  <meta name="description" content="Assistente AI e automazioni per hotel, B&B e rifugi di Livigno, Bormio e della Valtellina: bozze di risposta alle richieste di disponibilità in italiano, inglese e tedesco, info pre-arrivo e recensioni. Esempio e prezzi da 350 €.">
   <link rel="canonical" href="https://www.officinaquantica.it/automazione-hotel-valtellina/">
   <meta name="robots" content="index, follow">
   <meta name="geo.region" content="IT-SO">
@@ -14,7 +14,7 @@
   <meta property="og:locale" content="it_IT">
   <meta property="og:site_name" content="Valtellina Automazioni">
   <meta property="og:title" content="Automazione e assistente AI per hotel in Valtellina">
-  <meta property="og:description" content="Richieste di disponibilità con risposta anche di notte e in tre lingue, informazioni pre-arrivo e recensioni automatiche per le strutture ricettive della provincia di Sondrio.">
+  <meta property="og:description" content="Bozze di risposta pronte in tre lingue anche per le richieste arrivate di notte, informazioni pre-arrivo e recensioni automatiche per le strutture ricettive della provincia di Sondrio.">
   <meta property="og:url" content="https://www.officinaquantica.it/automazione-hotel-valtellina/">
 
   <meta property="og:image" content="https://www.officinaquantica.it/assets/og-image.jpg">
@@ -92,7 +92,7 @@
       "name": "Le risposte sembreranno scritte da un robot?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "No. L'assistente scrive con il tono che scegliete voi, usa il nome dell'ospite e risponde alla domanda precisa. All'inizio potete leggere e approvare ogni risposta prima che venga inviata."
+        "text": "No. L'assistente scrive con il tono che scegliete voi, usa il nome dell'ospite e risponde alla domanda precisa. E ogni risposta la leggete voi prima che parta."
       }
     },
     {
@@ -100,7 +100,7 @@
       "name": "Posso controllare le risposte prima dell'invio?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Sì. Potete scegliere di approvare tutto, solo alcuni tipi di richieste o niente. Le richieste particolari, come gruppi, reclami o eventi, vengono sempre passate a una persona."
+        "text": "Sì, sempre. L'assistente prepara bozze: restano nella vostra casella finché non le inviate voi. Le richieste particolari, come gruppi, reclami o eventi, non ricevono una bozza automatica e vengono segnalate a una persona."
       }
     },
     {
@@ -132,7 +132,23 @@
       "name": "Quanto costa?",
       "acceptedAnswer": {
         "@type": "Answer",
-        "text": "Dipende da cosa volete automatizzare. Dopo l'analisi gratuita ricevete un preventivo chiaro, così potete valutare se conviene prima di iniziare."
+        "text": "Per le risposte alle email si parte da 350 € più 15 € al mese (risposte pronte, senza AI). L'assistente che prepara bozze su misura costa 450 € più 25 € al mese. Sono prezzi indicativi: il preventivo definitivo arriva dopo aver visto alcune vostre email tipiche."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "C'è un vincolo annuale?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "No. Il canone è mensile e potete disdirlo quando volete. Le risposte tipo e la scheda della struttura restano vostre."
+      }
+    },
+    {
+      "@type": "Question",
+      "name": "Dove finiscono le email e i dati degli ospiti?",
+      "acceptedAnswer": {
+        "@type": "Answer",
+        "text": "L'assistente ha accesso solo alla casella che serve. Usiamo l'AI tramite API di fornitori che non usano i vostri dati per addestrare i loro modelli, teniamo un registro delle bozze preparate e firmiamo con voi l'accordo sul trattamento dei dati."
       }
     }
   ]
@@ -210,10 +226,10 @@
           <nav class="crumbs" aria-label="Percorso"><a href="/">Home</a> <span aria-hidden="true">›</span> <span>Automazione hotel Valtellina</span></nav>
           <p class="eyebrow eyebrow--light"><svg class="ic"><use href="#i-pin"/></svg> Livigno · Bormio · Aprica · Madesimo · Valmalenco · Sondrio</p>
           <h1>Automazione e assistente AI <span class="hl">per hotel in Valtellina</span></h1>
-          <p class="hero__lead">Richieste di disponibilità che arrivano di notte, email in tre lingue, informazioni pre-arrivo, recensioni da chiedere: per hotel, B&amp;B, residence e rifugi della provincia di Sondrio prepariamo automazioni e assistenti AI che si occupano del lavoro ripetitivo, così la reception può dedicarsi agli ospiti.</p>
+          <p class="hero__lead">Richieste di disponibilità che arrivano di notte, email in tre lingue, informazioni pre-arrivo, recensioni da chiedere: per hotel, B&amp;B, residence e rifugi della provincia di Sondrio prepariamo automazioni e assistenti AI che si occupano del lavoro ripetitivo, così la reception può dedicarsi agli ospiti. L'AI prepara le risposte, voi le controllate e le inviate.</p>
           <div class="hero__ctas">
             <a href="#contatti" class="btn btn--primary btn--lg">Richiedi un'analisi gratuita <svg class="ic"><use href="#i-arrow"/></svg></a>
-            <a href="#cosa-automatizzare" class="btn btn--ghost btn--lg">Cosa si può automatizzare</a>
+            <a href="#esempio" class="btn btn--ghost btn--lg">Vedi un esempio e i prezzi</a>
           </div>
         </div>
       </div>
@@ -227,7 +243,7 @@
           <h2>In alta stagione, ogni richiesta senza risposta è una camera vuota</h2>
           <p>Sono le 23:40, la reception è chiusa e arriva una richiesta di disponibilità per Capodanno. La mattina dopo qualcuno risponde, ma nel frattempo l'ospite ha scritto ad altre tre strutture e ha già prenotato dalla prima che gli ha risposto.</p>
           <p>È una scena comune negli hotel di Livigno, Bormio e di tutta la valle: nei mesi di punta la reception è piena di check-in, telefonate e ospiti al banco, e le email si accumulano. Molte sono domande simili tra loro, spesso in inglese o in tedesco.</p>
-          <p>Un assistente AI legge ogni richiesta appena arriva, capisce date, numero di persone e lingua, e prepara una risposta con le vostre tariffe e le vostre condizioni. Potete decidere se inviarla in automatico o se approvarla voi con un clic.</p>
+          <p>Un assistente AI legge ogni richiesta appena arriva, capisce date, numero di persone e lingua, e prepara una bozza di risposta con le vostre tariffe e le vostre condizioni. La trovate già scritta nella vostra casella: la leggete, se serve la correggete e la inviate con un clic. Quando la richiesta arriva di notte, al mattino la risposta è già pronta.</p>
         </div>
         <aside class="note-card note-card--dark reveal">
           <h3>Come lavora l'assistente</h3>
@@ -236,7 +252,7 @@
             <li><span>2</span> L'AI legge date, ospiti e lingua</li>
             <li><span>3</span> Controlla tariffe e condizioni che le avete dato</li>
             <li><span>4</span> Prepara la risposta in italiano, inglese o tedesco</li>
-            <li><span>5</span> La invia o la lascia a voi da approvare</li>
+            <li><span>5</span> La lascia nelle vostre bozze: la inviate voi</li>
           </ol>
         </aside>
       </div>
@@ -254,7 +270,7 @@
           <article class="pain reveal">
             <svg class="pain__ic"><use href="#i-mail"/></svg>
             <h3>Richieste di disponibilità</h3>
-            <p>Risposta rapida anche di notte e nel weekend, con le informazioni giuste per periodo e tipo di camera. Le richieste particolari vengono passate a voi.</p>
+            <p>Bozza pronta anche per le richieste arrivate di notte e nel weekend, con le informazioni giuste per periodo e tipo di camera. Le richieste particolari vengono segnalate a voi.</p>
           </article>
           <article class="pain reveal">
             <svg class="pain__ic"><use href="#i-chat"/></svg>
@@ -285,6 +301,85 @@
       </div>
     </section>
 
+    <!-- ESEMPIO -->
+    <section class="section" id="esempio">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Un esempio</p>
+          <h2>Dall'email dell'ospite alla bozza pronta</h2>
+          <p class="section__lead">Un esempio con un hotel inventato di Bormio. La richiesta arriva in inglese alle 23:40; al mattino la reception trova la risposta già scritta.</p>
+        </div>
+        <div class="mail-demo reveal">
+          <article class="mail-card">
+            <p class="mail-card__label">Arriva alle 23:40</p>
+            <p class="mail-card__meta"><strong>Da:</strong> Sarah K. · <strong>Oggetto:</strong> Room for New Year</p>
+            <div class="mail-card__body">
+              <p>Hi, do you have a room for 2 adults and 1 child (8 years) from 29 December to 2 January? We would also like to bring our small dog. Is there parking? Thank you!</p>
+            </div>
+          </article>
+          <div class="mail-demo__arrow" aria-hidden="true"><svg class="ic"><use href="#i-arrow"/></svg></div>
+          <article class="mail-card mail-card--draft">
+            <p class="mail-card__label">Bozza pronta al mattino</p>
+            <p class="mail-card__meta"><strong>In inglese</strong>, con i dati che ci avete dato</p>
+            <div class="mail-card__body">
+              <p>Dear Sarah, thank you for your message. For 29 December – 2 January we can offer a family room for 3 people with breakfast. Small dogs are welcome (15 € per night) and parking is free in front of the hotel. […]</p>
+            </div>
+            <ul class="mail-card__flags">
+              <li><svg class="ic"><use href="#i-check"/></svg> prezzi, regole per i cani e parcheggio presi dalla scheda dell'hotel</li>
+              <li class="is-warn"><svg class="ic"><use href="#i-bell"/></svg> da controllare: camera libera in quelle date (se il gestionale non è collegato)</li>
+            </ul>
+          </article>
+        </div>
+        <p class="mail-demo__note reveal">Voi leggete, cambiate quello che volete e inviate. Gruppi, reclami, allergie, caparre e prezzi speciali non ricevono una bozza automatica: vengono solo segnalati.</p>
+      </div>
+    </section>
+
+    <!-- PREZZI -->
+    <section class="section section--tint" id="prezzi">
+      <div class="container">
+        <div class="section__head reveal">
+          <p class="eyebrow">Prezzi indicativi</p>
+          <h2>Tre soluzioni per rispondere alle email</h2>
+          <p class="section__lead">Un costo di partenza e un piccolo canone mensile, senza vincolo annuale. I costi dell'AI e del server sono già compresi.</p>
+        </div>
+        <div class="packs">
+          <article class="pack reveal">
+            <h3>Risposte pronte</h3>
+            <p class="pack__price">350 € <span>+ 15 €/mese</span></p>
+            <p class="pack__desc">Senza AI: le email vengono smistate per parole chiave e trovate il modello di risposta giusto già pronto.</p>
+            <ul>
+              <li><svg class="ic"><use href="#i-check"/></svg> 8-12 risposte tipo in italiano, inglese e tedesco</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> prezzi, orari, colazione, parcheggio, animali</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> quello che non riconosce resta a voi</li>
+            </ul>
+          </article>
+          <article class="pack pack--main reveal">
+            <p class="pack__badge">Consigliata</p>
+            <h3>Assistente email</h3>
+            <p class="pack__price">450 € <span>+ 25 €/mese</span></p>
+            <p class="pack__desc">L'AI legge ogni richiesta e prepara una bozza su misura, nella lingua dell'ospite.</p>
+            <ul>
+              <li><svg class="ic"><use href="#i-check"/></svg> bozze nelle vostre Bozze, da controllare e inviare</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> capisce date, persone, camere e domande</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> richieste particolari segnalate a parte</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> due settimane di prova sulle vostre email vere</li>
+            </ul>
+          </article>
+          <article class="pack reveal">
+            <h3>Completa</h3>
+            <p class="pack__price">990 € <span>+ 59 €/mese</span></p>
+            <p class="pack__desc">Per chi riceve molte email o vuole risposte con disponibilità e prezzi presi dal gestionale.</p>
+            <ul>
+              <li><svg class="ic"><use href="#i-check"/></svg> tutto quello dell'assistente email</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> collegamento al gestionale o al foglio camere, se il software lo permette</li>
+              <li><svg class="ic"><use href="#i-check"/></svg> riepilogo giornaliero delle richieste</li>
+            </ul>
+          </article>
+        </div>
+        <p class="packs__note reveal">Prezzi indicativi per strutture fino a circa 1.000 email al mese. Il preventivo definitivo arriva dopo aver visto 10-20 vostre email tipiche e il vostro listino. Si possono aggiungere informazioni pre-arrivo (da 150 €) e richiesta di recensioni dopo il soggiorno (da 150 €).</p>
+      </div>
+    </section>
+
     <!-- PROGRAMMI -->
     <section class="section">
       <div class="container prose-grid">
@@ -296,13 +391,13 @@
           <a href="#contatti" class="btn btn--primary">Parliamo della vostra struttura <svg class="ic"><use href="#i-arrow"/></svg></a>
         </div>
         <aside class="note-card reveal">
-          <h3>Pensato per le strutture della valle</h3>
+          <h3>Cosa resta a voi</h3>
           <ul>
-            <li><svg class="ic"><use href="#i-check"/></svg> hotel, B&amp;B, residence, agriturismi e rifugi</li>
-            <li><svg class="ic"><use href="#i-check"/></svg> stagione invernale ed estiva</li>
-            <li><svg class="ic"><use href="#i-check"/></svg> ospiti italiani, svizzeri, tedeschi e stranieri</li>
-            <li><svg class="ic"><use href="#i-check"/></svg> voi decidete cosa parte da solo e cosa approvare</li>
-            <li><svg class="ic"><use href="#i-check"/></svg> si parte prima dell'alta stagione</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> l'ok finale su ogni risposta che parte</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> conferme di prenotazione, caparre e prezzi speciali</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> reclami, gruppi ed eventi</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> allergie e richieste sulla salute degli ospiti</li>
+            <li><svg class="ic"><use href="#i-check"/></svg> tariffe e periodi: li decidete voi, noi li aggiorniamo</li>
           </ul>
         </aside>
       </div>
@@ -319,7 +414,7 @@
           <li class="step reveal"><span class="step__num">1</span><h3>Analisi gratuita</h3><p>Vediamo come arrivano le richieste e dove la reception perde più tempo.</p></li>
           <li class="step reveal"><span class="step__num">2</span><h3>Proposta chiara</h3><p>Cosa automatizzare, quanto costa e cosa cambia nel lavoro di tutti i giorni.</p></li>
           <li class="step reveal"><span class="step__num">3</span><h3>Preparazione</h3><p>Raccogliamo tariffe, condizioni e risposte tipiche e impostiamo l'assistente con il vostro stile.</p></li>
-          <li class="step reveal"><span class="step__num">4</span><h3>Prova</h3><p>All'inizio ogni risposta passa da voi: la correggiamo finché non vi convince.</p></li>
+          <li class="step reveal"><span class="step__num">4</span><h3>Prova</h3><p>Due settimane sulle vostre email vere: correggiamo le bozze finché non vi convincono.</p></li>
           <li class="step reveal"><span class="step__num">5</span><h3>Assistenza in stagione</h3><p>Siamo raggiungibili quando servite, anche per aggiornare tariffe e periodi.</p></li>
         </ol>
       </div>
@@ -347,12 +442,14 @@
           <h2>Assistente AI per hotel: le domande più comuni</h2>
         </div>
         <div class="faq reveal">
-          <details><summary>Le risposte sembreranno scritte da un robot?</summary><p>No. L'assistente scrive con il tono che scegliete voi, usa il nome dell'ospite e risponde alla domanda precisa. All'inizio potete leggere e approvare ogni risposta prima che venga inviata.</p></details>
-          <details><summary>Posso controllare le risposte prima dell'invio?</summary><p>Sì. Potete scegliere di approvare tutto, solo alcuni tipi di richieste o niente. Le richieste particolari, come gruppi, reclami o eventi, vengono sempre passate a una persona.</p></details>
+          <details><summary>Le risposte sembreranno scritte da un robot?</summary><p>No. L'assistente scrive con il tono che scegliete voi, usa il nome dell'ospite e risponde alla domanda precisa. E ogni risposta la leggete voi prima che parta.</p></details>
+          <details><summary>Posso controllare le risposte prima dell'invio?</summary><p>Sì, sempre. L'assistente prepara bozze: restano nella vostra casella finché non le inviate voi. Le richieste particolari, come gruppi, reclami o eventi, non ricevono una bozza automatica e vengono segnalate a una persona.</p></details>
           <details><summary>Funziona con il mio gestionale o channel manager?</summary><p>Dipende dal software. L'automazione lavora sempre su email, modulo del sito, WhatsApp ed Excel; con molti gestionali si può collegare anche direttamente. Lo verifichiamo insieme durante l'analisi gratuita, prima di qualsiasi preventivo.</p></details>
           <details><summary>In quali lingue risponde?</summary><p>Italiano, inglese e tedesco senza problemi, e se serve anche altre lingue. Risponde nella lingua in cui scrive l'ospite.</p></details>
           <details><summary>Ha senso anche per un B&amp;B o una struttura piccola?</summary><p>Sì, spesso di più: nelle strutture piccole chi risponde alle email è la stessa persona che fa colazioni, pulizie e check-in. Si può partire solo dalle richieste di disponibilità.</p></details>
-          <details><summary>Quanto costa?</summary><p>Dipende da cosa volete automatizzare. Dopo l'analisi gratuita ricevete un preventivo chiaro, così potete valutare se conviene prima di iniziare.</p></details>
+          <details><summary>Quanto costa?</summary><p>Per le risposte alle email si parte da 350 € più 15 € al mese (risposte pronte, senza AI). L'assistente che prepara bozze su misura costa 450 € più 25 € al mese. Sono prezzi indicativi: il preventivo definitivo arriva dopo aver visto alcune vostre email tipiche.</p></details>
+          <details><summary>C'è un vincolo annuale?</summary><p>No. Il canone è mensile e potete disdirlo quando volete. Le risposte tipo e la scheda della struttura restano vostre.</p></details>
+          <details><summary>Dove finiscono le email e i dati degli ospiti?</summary><p>L'assistente ha accesso solo alla casella che serve. Usiamo l'AI tramite API di fornitori che non usano i vostri dati per addestrare i loro modelli, teniamo un registro delle bozze preparate e firmiamo con voi l'accordo sul trattamento dei dati.</p></details>
         </div>
       </div>
     </section>
