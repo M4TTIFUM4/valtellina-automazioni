@@ -203,31 +203,50 @@
       var data = new FormData(form);
       var endpoint = form.getAttribute("action");
 
+      var mailto = "mailto:" + CONTACT_EMAIL +
+        "?subject=" + encodeURIComponent("Richiesta consulenza gratuita") +
+        "&body=" + encodeURIComponent(
+          "Nome: " + data.get("nome") + "\n" +
+          "Azienda: " + (data.get("azienda") || "-") + "\n" +
+          "Email: " + data.get("email") + "\n" +
+          "Telefono: " + (data.get("telefono") || "-") + "\n" +
+          "Settore: " + (data.get("settore") || "-") + "\n\n" +
+          "Attività da automatizzare:\n" + data.get("messaggio"));
+
       if (endpoint) {
+        var btn = form.querySelector("button[type=submit]");
+        if (btn) btn.disabled = true;
         msg.className = "form__msg";
         msg.textContent = "Invio in corso…";
-        fetch(endpoint, { method: "POST", body: JSON.stringify(Object.fromEntries(data)), headers: { "Content-Type": "application/json", Accept: "application/json" } })
+        // Se il servizio non risponde entro 12 secondi si interrompe e si propone l'email già compilata.
+        var ctrl = window.AbortController ? new AbortController() : null;
+        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
+        fetch(endpoint, { method: "POST", body: JSON.stringify(Object.fromEntries(data)), headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
           .then(function (r) {
             if (!r.ok) throw new Error();
+            return r.json().catch(function () { return {}; });
+          })
+          .then(function (j) {
+            if (j && String(j.success) === "false") throw new Error();
             form.reset();
             msg.className = "form__msg is-ok";
             msg.textContent = "Grazie! Abbiamo ricevuto la tua richiesta, ti ricontattiamo a breve.";
           })
           .catch(function () {
             msg.className = "form__msg is-err";
-            msg.textContent = "Si è verificato un problema. Scrivici a " + CONTACT_EMAIL;
+            msg.textContent = "Il modulo non risponde in questo momento. ";
+            var a = document.createElement("a");
+            a.href = mailto;
+            a.textContent = "Invia la richiesta via email (già compilata)";
+            msg.appendChild(a);
+            msg.appendChild(document.createTextNode(" oppure scrivici a " + CONTACT_EMAIL));
+          })
+          .then(function () {
+            if (timer) clearTimeout(timer);
+            if (btn) btn.disabled = false;
           });
       } else {
-        var body =
-          "Nome: " + data.get("nome") + "\n" +
-          "Azienda: " + (data.get("azienda") || "-") + "\n" +
-          "Email: " + data.get("email") + "\n" +
-          "Telefono: " + (data.get("telefono") || "-") + "\n" +
-          "Settore: " + (data.get("settore") || "-") + "\n\n" +
-          "Attività da automatizzare:\n" + data.get("messaggio");
-        window.location.href = "mailto:" + CONTACT_EMAIL +
-          "?subject=" + encodeURIComponent("Richiesta consulenza gratuita") +
-          "&body=" + encodeURIComponent(body);
+        window.location.href = mailto;
         msg.className = "form__msg is-ok";
         msg.textContent = "Si sta aprendo il tuo programma di posta per inviare la richiesta.";
       }
