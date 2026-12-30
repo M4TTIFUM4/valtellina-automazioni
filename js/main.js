@@ -173,9 +173,8 @@
   });
 
   /* ---------- Modulo contatti ----------
-     Per ricevere le richieste senza backend, impostare nell'attributo
-     action del form un endpoint (es. Formspree, Getform, Netlify Forms).
-     Se action è vuoto, viene aperto il client email precompilato. */
+     Nessun servizio esterno: si apre l'app di posta del visitatore con
+     l'email già compilata, che il visitatore invia da sé. */
   var form = document.getElementById("contact-form");
   var msg = document.getElementById("form-msg");
   var CONTACT_EMAIL = "info@officinaquantica.it";
@@ -183,6 +182,26 @@
   function setInvalid(el, bad) {
     var wrap = el.closest(".field") || el.closest(".check");
     if (wrap) wrap.classList.toggle("is-invalid", bad);
+  }
+
+  /* Dopo il clic: istruzioni e alternative per chi non ha un programma di posta configurato. */
+  function showMailHelp(subject, body, mailto) {
+    function link(text, href) {
+      var a = document.createElement("a");
+      a.href = href;
+      a.textContent = text;
+      a.style.textDecoration = "underline";
+      return a;
+    }
+    msg.textContent = "Si apre la tua app di posta con l'email già compilata: premi Invia per spedirla. Non si è aperta? ";
+    msg.appendChild(link("Riprova", mailto));
+    msg.appendChild(document.createTextNode(", "));
+    var gmail = link("apri Gmail", "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONTACT_EMAIL) +
+      "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
+    gmail.target = "_blank";
+    gmail.rel = "noopener";
+    msg.appendChild(gmail);
+    msg.appendChild(document.createTextNode(" oppure scrivi a " + CONTACT_EMAIL + "."));
   }
 
   if (form) {
@@ -201,55 +220,20 @@
       }
 
       var data = new FormData(form);
-      var endpoint = form.getAttribute("action");
+      var subject = data.get("_subject") || "Richiesta consulenza gratuita";
+      var body =
+        "Nome: " + data.get("nome") + "\n" +
+        "Azienda: " + (data.get("azienda") || "-") + "\n" +
+        "Email: " + data.get("email") + "\n" +
+        "Telefono: " + (data.get("telefono") || "-") + "\n" +
+        "Settore: " + (data.get("settore") || "-") + "\n\n" +
+        "Attività da automatizzare:\n" + data.get("messaggio");
+      body = body.replace(/\r?\n/g, "\r\n");
+      var mailto = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
-      var mailto = "mailto:" + CONTACT_EMAIL +
-        "?subject=" + encodeURIComponent("Richiesta consulenza gratuita") +
-        "&body=" + encodeURIComponent(
-          "Nome: " + data.get("nome") + "\n" +
-          "Azienda: " + (data.get("azienda") || "-") + "\n" +
-          "Email: " + data.get("email") + "\n" +
-          "Telefono: " + (data.get("telefono") || "-") + "\n" +
-          "Settore: " + (data.get("settore") || "-") + "\n\n" +
-          "Attività da automatizzare:\n" + data.get("messaggio"));
-
-      if (endpoint) {
-        var btn = form.querySelector("button[type=submit]");
-        if (btn) btn.disabled = true;
-        msg.className = "form__msg";
-        msg.textContent = "Invio in corso…";
-        // Se il servizio non risponde entro 12 secondi si interrompe e si propone l'email già compilata.
-        var ctrl = window.AbortController ? new AbortController() : null;
-        var timer = ctrl ? setTimeout(function () { ctrl.abort(); }, 12000) : null;
-        fetch(endpoint, { method: "POST", body: JSON.stringify(Object.fromEntries(data)), headers: { "Content-Type": "application/json", Accept: "application/json" }, signal: ctrl ? ctrl.signal : undefined })
-          .then(function (r) {
-            if (!r.ok) throw new Error();
-            return r.json().catch(function () { return {}; });
-          })
-          .then(function (j) {
-            if (j && String(j.success) === "false") throw new Error();
-            form.reset();
-            msg.className = "form__msg is-ok";
-            msg.textContent = "Grazie! Abbiamo ricevuto la tua richiesta, ti ricontattiamo a breve.";
-          })
-          .catch(function () {
-            msg.className = "form__msg is-err";
-            msg.textContent = "Il modulo non risponde in questo momento. ";
-            var a = document.createElement("a");
-            a.href = mailto;
-            a.textContent = "Invia la richiesta via email (già compilata)";
-            msg.appendChild(a);
-            msg.appendChild(document.createTextNode(" oppure scrivici a " + CONTACT_EMAIL));
-          })
-          .then(function () {
-            if (timer) clearTimeout(timer);
-            if (btn) btn.disabled = false;
-          });
-      } else {
-        window.location.href = mailto;
-        msg.className = "form__msg is-ok";
-        msg.textContent = "Si sta aprendo il tuo programma di posta per inviare la richiesta.";
-      }
+      msg.className = "form__msg is-ok";
+      showMailHelp(subject, body, mailto);
+      window.location.href = mailto;
     });
     form.querySelectorAll("input, textarea").forEach(function (el) {
       el.addEventListener("input", function () { setInvalid(el, false); });
