@@ -173,18 +173,19 @@
   });
 
   /* ---------- Modulo contatti ----------
-     Nessun servizio esterno: si apre l'app di posta del visitatore con
-     l'email già compilata, che il visitatore invia da sé. */
+     Le richieste vanno allo script Google (cartella MODULO_CONTATTI), che le salva
+     nel foglio e le inoltra via email. Riserva: email già compilata. */
   var form = document.getElementById("contact-form");
   var msg = document.getElementById("form-msg");
   var CONTACT_EMAIL = "info@officinaquantica.it";
+  var ENDPOINT = "https://script.google.com/macros/s/AKfycbwo9VpK1BpaeuAt9l_V3aWnlRISIEYFotkWSIXwc6ZkQZTMqB1exmjV5ilxNf7iKMRLlg/exec";
 
   function setInvalid(el, bad) {
     var wrap = el.closest(".field") || el.closest(".check");
     if (wrap) wrap.classList.toggle("is-invalid", bad);
   }
 
-  /* Dopo il clic: istruzioni e alternative per chi non ha un programma di posta configurato. */
+  /* Riserva: se il servizio non risponde, la richiesta non si perde e si può spedire via email. */
   function showMailHelp(subject, body, mailto) {
     function link(text, href) {
       var a = document.createElement("a");
@@ -193,8 +194,8 @@
       a.style.textDecoration = "underline";
       return a;
     }
-    msg.textContent = "Si apre la tua app di posta con l'email già compilata: premi Invia per spedirla. Non si è aperta? ";
-    msg.appendChild(link("Riprova", mailto));
+    msg.textContent = "L'invio automatico non ha risposto. Puoi spedire la stessa richiesta via email, già compilata: ";
+    msg.appendChild(link("apri l'app di posta", mailto));
     msg.appendChild(document.createTextNode(", "));
     var gmail = link("apri Gmail", "https://mail.google.com/mail/?view=cm&fs=1&to=" + encodeURIComponent(CONTACT_EMAIL) +
       "&su=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body));
@@ -202,6 +203,17 @@
     gmail.rel = "noopener";
     msg.appendChild(gmail);
     msg.appendChild(document.createTextNode(" oppure scrivi a " + CONTACT_EMAIL + "."));
+  }
+
+  /* Invia la richiesta allo script Google; ok() solo se la conferma arriva davvero.
+     Il corpo è testo semplice perché Apps Script non gestisce le richieste preliminari CORS. */
+  function sendRequest(payload, ok, ko) {
+    var ctrl = window.AbortController ? new AbortController() : null;
+    var timer = setTimeout(function () { if (ctrl) ctrl.abort(); }, 25000);
+    fetch(ENDPOINT, { method: "POST", body: JSON.stringify(payload), signal: ctrl ? ctrl.signal : undefined })
+      .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
+      .then(function (j) { if (!j || j.ok !== true) throw new Error("richiesta non accettata"); })
+      .then(function () { clearTimeout(timer); ok(); }, function () { clearTimeout(timer); ko(); });
   }
 
   if (form) {
@@ -231,9 +243,23 @@
       body = body.replace(/\r?\n/g, "\r\n");
       var mailto = "mailto:" + CONTACT_EMAIL + "?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(body);
 
-      msg.className = "form__msg is-ok";
-      showMailHelp(subject, body, mailto);
-      window.location.href = mailto;
+      var payload = Object.fromEntries(data);
+      payload.sito = "Valtellina Automazioni";
+      payload.pagina = location.pathname;
+      var btn = form.querySelector("button[type=submit]");
+      if (btn) btn.disabled = true;
+      msg.className = "form__msg";
+      msg.textContent = "Invio in corso…";
+      sendRequest(payload, function () {
+        if (btn) btn.disabled = false;
+        form.reset();
+        msg.className = "form__msg is-ok";
+        msg.textContent = "Grazie! Abbiamo ricevuto la tua richiesta, ti ricontattiamo a breve.";
+      }, function () {
+        if (btn) btn.disabled = false;
+        msg.className = "form__msg is-err";
+        showMailHelp(subject, body, mailto);
+      });
     });
     form.querySelectorAll("input, textarea").forEach(function (el) {
       el.addEventListener("input", function () { setInvalid(el, false); });
